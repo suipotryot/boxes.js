@@ -54,18 +54,44 @@ export function readSvgSizeMm(svgText) {
   return assertIsPositive(readDeclaredSizeMm(svgText));
 }
 
+export const HALF_TURN_DEG = 180;
+const QUARTER_TURN_DEG = 90;
+
 const CENTERING_AXES = {
   x: { startField: 'xMm', sizeField: 'widthMm' },
   y: { startField: 'yMm', sizeField: 'heightMm' },
 };
 
 export class EngravedImage {
-  constructor({ xMm, yMm, widthMm, heightMm, svg }) {
+  constructor({ xMm, yMm, widthMm, heightMm, svg, rotationDeg = 0 }) {
     this.xMm = xMm;
     this.yMm = yMm;
     this.widthMm = widthMm;
     this.heightMm = heightMm;
     this.svg = svg;
+    this.rotationDeg = rotationDeg;
+  }
+
+  isTurnedSideways() {
+    return this.rotationDeg % HALF_TURN_DEG !== 0;
+  }
+
+  contentSize() {
+    return this.isTurnedSideways()
+      ? { widthMm: this.heightMm, heightMm: this.widthMm }
+      : { widthMm: this.widthMm, heightMm: this.heightMm };
+  }
+
+  rotatedQuarterTurn() {
+    const centerX = this.xMm + this.widthMm / 2;
+    const centerY = this.yMm + this.heightMm / 2;
+    return this.withChanges({
+      rotationDeg: (this.rotationDeg + QUARTER_TURN_DEG) % (2 * HALF_TURN_DEG),
+      widthMm: this.heightMm,
+      heightMm: this.widthMm,
+      xMm: centerX - this.heightMm / 2,
+      yMm: centerY - this.widthMm / 2,
+    });
   }
 
   withChanges(patch) {

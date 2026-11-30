@@ -1,4 +1,4 @@
-import { readAttribute, readSvgSizeMm } from '../geometry/oo/EngravedImage.js';
+import { readAttribute, readSvgSizeMm, HALF_TURN_DEG } from '../geometry/oo/EngravedImage.js';
 
 const PIXELS_PER_MILLIMETRE = 96 / 25.4;
 
@@ -67,5 +67,9 @@ function centreOf(image) {
 
 export function engravedImageMarkup(image) {
   const { x, y } = centreOf(image);
-  return `<g xmlns="http://www.w3.org/2000/svg" transform="rotate(180 ${x} ${y})"><svg ${prefixDeclarationsOf(image.svg)}x="${image.xMm}" y="${image.yMm}" width="${image.widthMm}" height="${image.heightMm}" viewBox="${viewBoxOf(image.svg)}" preserveAspectRatio="none">${withoutActiveContent(innerContentOf(image.svg))}</svg></g>`;
+  const content = image.contentSize();
+  const contentX = x - content.widthMm / 2;
+  const contentY = y - content.heightMm / 2;
+  const turnDeg = HALF_TURN_DEG + image.rotationDeg;
+  return `<g xmlns="http://www.w3.org/2000/svg" transform="rotate(${turnDeg} ${x} ${y})"><svg ${prefixDeclarationsOf(image.svg)}x="${contentX}" y="${contentY}" width="${content.widthMm}" height="${content.heightMm}" viewBox="${viewBoxOf(image.svg)}" preserveAspectRatio="none">${withoutActiveContent(innerContentOf(image.svg))}</svg></g>`;
 }
