@@ -11,11 +11,11 @@ test('engravedImageMarkup: should place the SVG content with a transform instead
   assert(markup.includes('<rect width="10" height="5"/>'), `got ${markup}`);
 });
 
-test('engravedImageMarkup: should derive the viewBox from the size in pixels when the SVG has none', () => {
+test('engravedImageMarkup: should derive the scale from the size in pixels when the SVG has no viewBox', () => {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="25.4mm" height="12.7mm"><rect/></svg>';
   const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 25.4, heightMm: 12.7, svg });
   const markup = engravedImageMarkup(image);
-  assert(markup.includes('viewBox="0 0 96 48"'), `got ${markup}`);
+  assert(markup.includes('scale(0.26458333333333334 0.26458333333333334)'), `got ${markup}`);
 });
 
 test('engravedImageMarkup: should turn the image by 180 degrees around its centre so it reads upright on the assembled piece', () => {
@@ -37,13 +37,14 @@ test('engravedImageMarkup: should keep the namespace prefixes declared on the pa
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 5"><use xlink:href="#a"/></svg>';
   const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 10, heightMm: 5, svg });
   const markup = engravedImageMarkup(image);
-  assert(markup.includes('<svg xmlns:xlink="http://www.w3.org/1999/xlink" '), `got ${markup}`);
+  assert(markup.includes('<g xmlns:xlink="http://www.w3.org/1999/xlink" transform='), `got ${markup}`);
 });
 
-test('engravedImageMarkup: should stretch the content to the image size like the preview does', () => {
+test('engravedImageMarkup: should stretch the content to the image size like the preview does, independently in each direction', () => {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 5"></svg>';
   const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 50, heightMm: 5, svg });
-  assert(engravedImageMarkup(image).includes('preserveAspectRatio="none"'), 'expected preserveAspectRatio none');
+  const markup = engravedImageMarkup(image);
+  assert(markup.includes('scale(5 1)'), `got ${markup}`);
 });
 
 function markupOfContent(content) {
@@ -102,7 +103,14 @@ test('engravedImageMarkup: should add the rotation of the image to the half turn
   const image = new EngravedImage({ xMm: 30, yMm: 20, widthMm: 40, heightMm: 20, svg, rotationDeg: 90 });
   const markup = engravedImageMarkup(image);
   assert(markup.includes('transform="rotate(270 50 30)"'), `got ${markup}`);
-  assert(markup.includes('x="40" y="10" width="20" height="40"'), `got ${markup}`);
+  assert(markup.includes('translate(40 10) scale(2 8)'), `got ${markup}`);
+});
+
+test('engravedImageMarkup: should shift the content by the origin of its viewBox', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 20 10 5"></svg>';
+  const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 10, heightMm: 5, svg });
+  const markup = engravedImageMarkup(image);
+  assert(markup.includes('translate(-10 -20)'), `got ${markup}`);
 });
 
 run();

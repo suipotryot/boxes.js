@@ -65,11 +65,24 @@ function centreOf(image) {
   return { x: image.xMm + image.widthMm / 2, y: image.yMm + image.heightMm / 2 };
 }
 
+function viewBoxNumbersOf(svgText) {
+  const [minX, minY, width, height] = viewBoxOf(svgText).trim().split(/[\s,]+/).map(Number);
+  return { minX, minY, width, height };
+}
+
+function placementTransform({ contentX, contentY, content, svgText }) {
+  const viewBox = viewBoxNumbersOf(svgText);
+  const scaleX = content.widthMm / viewBox.width;
+  const scaleY = content.heightMm / viewBox.height;
+  return `translate(${contentX} ${contentY}) scale(${scaleX} ${scaleY}) translate(${-viewBox.minX} ${-viewBox.minY})`;
+}
+
 export function engravedImageMarkup(image) {
   const { x, y } = centreOf(image);
   const content = image.contentSize();
   const contentX = x - content.widthMm / 2;
   const contentY = y - content.heightMm / 2;
   const turnDeg = HALF_TURN_DEG + image.rotationDeg;
-  return `<g xmlns="http://www.w3.org/2000/svg" transform="rotate(${turnDeg} ${x} ${y})"><svg ${prefixDeclarationsOf(image.svg)}x="${contentX}" y="${contentY}" width="${content.widthMm}" height="${content.heightMm}" viewBox="${viewBoxOf(image.svg)}" preserveAspectRatio="none">${withoutActiveContent(innerContentOf(image.svg))}</svg></g>`;
+  const placement = placementTransform({ contentX, contentY, content, svgText: image.svg });
+  return `<g xmlns="http://www.w3.org/2000/svg" transform="rotate(${turnDeg} ${x} ${y})"><g ${prefixDeclarationsOf(image.svg)}transform="${placement}">${withoutActiveContent(innerContentOf(image.svg))}</g></g>`;
 }
