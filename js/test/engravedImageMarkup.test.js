@@ -113,27 +113,29 @@ test('engravedImageMarkup: should shift the content by the origin of its viewBox
   assert(markup.includes('translate(-10 -20)'), `got ${markup}`);
 });
 
-test('engravedImageMarkup: should throw when the viewBox has no usable size', () => {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 5"></svg>';
+function errorMessageOfViewBox(viewBox) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"></svg>`;
   const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 10, heightMm: 5, svg });
-  let message = '';
   try {
     engravedImageMarkup(image);
   } catch (error) {
-    message = error.message;
+    return error.message;
   }
+  return '';
+}
+
+test('engravedImageMarkup: should throw when the viewBox has no usable size', () => {
+  const message = errorMessageOfViewBox('0 0 0 5');
   assert(message.includes('viewBox'), `got "${message}"`);
 });
 
-test('engravedImageMarkup: should throw when the viewBox is not made of four numbers', () => {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10"></svg>';
-  const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 10, heightMm: 5, svg });
-  let message = '';
-  try {
-    engravedImageMarkup(image);
-  } catch (error) {
-    message = error.message;
-  }
+test('engravedImageMarkup: should throw when the viewBox has fewer than four numbers', () => {
+  const message = errorMessageOfViewBox('0 0 10');
+  assert(message.includes('viewBox'), `got "${message}"`);
+});
+
+test('engravedImageMarkup: should throw when the viewBox has more than four numbers', () => {
+  const message = errorMessageOfViewBox('0 0 10 5 7');
   assert(message.includes('viewBox'), `got "${message}"`);
 });
 
