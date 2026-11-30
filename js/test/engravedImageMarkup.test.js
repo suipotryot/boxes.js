@@ -113,4 +113,28 @@ test('engravedImageMarkup: should shift the content by the origin of its viewBox
   assert(markup.includes('translate(-10 -20)'), `got ${markup}`);
 });
 
+test('engravedImageMarkup: should throw when the viewBox has no usable size', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 5"></svg>';
+  const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 10, heightMm: 5, svg });
+  let message = '';
+  try {
+    engravedImageMarkup(image);
+  } catch (error) {
+    message = error.message;
+  }
+  assert(message.includes('viewBox'), `got "${message}"`);
+});
+
+test('engravedImageMarkup: should throw when the viewBox is not made of four numbers', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10"></svg>';
+  const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 10, heightMm: 5, svg });
+  let message = '';
+  try {
+    engravedImageMarkup(image);
+  } catch (error) {
+    message = error.message;
+  }
+  assert(message.includes('viewBox'), `got "${message}"`);
+});
+
 run();
