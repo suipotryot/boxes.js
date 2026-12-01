@@ -42,7 +42,7 @@
       <li><strong>Blue</strong> — fill engraving. Only comes from an imported image drawn in blue.</li>
       <li><strong>Green</strong> — to ignore. The page border and the page caption: leave this color switched off in your laser software.</li>
     </ul>
-    <p>Boxes.js only draws black, red and green itself. The colors of an imported image are kept exactly as they are in the image file.</p>
+    <p>Boxes.js only draws black, red and green itself. The colors of an imported image are kept exactly as they are in the image file. An image with no color of its own is drawn in black by default, so the laser would <strong>cut</strong> it: give it a red or blue color before importing it.</p>
 
     <h3>Packing and nesting</h3>
     <p>Pieces are packed with a rectangular bin-packing algorithm (MaxRects) that fills leftover space efficiently — but it's still <strong>bounding-box packing</strong>: an irregular piece (say, one with a curved notch) still reserves its full rectangular footprint, empty margin included. It isn't true polygon nesting.</p>

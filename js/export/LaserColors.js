@@ -1,7 +1,6 @@
 export const LASER_COLORS = {
   cut: '#000000',
   engraveLine: '#ff0000',
-  engraveFill: '#0000ff',
   ignored: '#00ff00',
 };
 

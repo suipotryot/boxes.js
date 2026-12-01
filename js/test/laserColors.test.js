@@ -16,10 +16,6 @@ test('LASER_COLORS: should use pure red for line engraving', () => {
   assert(LASER_COLORS.engraveLine === '#ff0000', `got ${LASER_COLORS.engraveLine}`);
 });
 
-test('LASER_COLORS: should use pure blue for fill engraving', () => {
-  assert(LASER_COLORS.engraveFill === '#0000ff', `got ${LASER_COLORS.engraveFill}`);
-});
-
 test('LASER_COLORS: should use pure green for what the laser software must ignore', () => {
   assert(LASER_COLORS.ignored === '#00ff00', `got ${LASER_COLORS.ignored}`);
 });

@@ -139,10 +139,10 @@ export function pieceLabelElement(piece) {
   el.setAttribute('y', cy);
   el.setAttribute('transform', `rotate(180 ${cx} ${cy})`);
   el.setAttribute('font-size', LABEL_FONT_SIZE_MM);
-  const stroke = hairlineStroke(LASER_COLORS.engraveLine);
-  el.setAttribute('fill', stroke.fill);
-  el.setAttribute('stroke', stroke.stroke);
-  el.setAttribute('stroke-width', stroke['stroke-width']);
+  const hairline = hairlineStroke(LASER_COLORS.engraveLine);
+  el.setAttribute('fill', hairline.fill);
+  el.setAttribute('stroke', hairline.stroke);
+  el.setAttribute('stroke-width', hairline['stroke-width']);
   el.setAttribute('text-anchor', 'start');
   el.setAttribute('dominant-baseline', 'middle');
   el.textContent = text;

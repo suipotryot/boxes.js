@@ -42,7 +42,7 @@
       <li><strong>Bleu</strong> — gravure de remplissage. Vient uniquement d'une image importée dessinée en bleu.</li>
       <li><strong>Vert</strong> — à ignorer. Le cadre de la page et la légende de la page : laissez cette couleur désactivée dans votre logiciel de laser.</li>
     </ul>
-    <p>Boxes.js ne dessine lui-même que du noir, du rouge et du vert. Les couleurs d'une image importée sont conservées telles quelles, comme dans le fichier de l'image.</p>
+    <p>Boxes.js ne dessine lui-même que du noir, du rouge et du vert. Les couleurs d'une image importée sont conservées telles quelles, comme dans le fichier de l'image. Une image sans couleur propre est dessinée en noir par défaut : le laser la <strong>découperait</strong>. Donnez-lui une couleur rouge ou bleue avant de l'importer.</p>
 
     <h3>Empaquetage et imbrication</h3>
     <p>Les pièces sont empaquetées avec un algorithme d'empaquetage rectangulaire (MaxRects) qui remplit efficacement l'espace restant — mais ça reste un <strong>empaquetage par boîte englobante</strong> : une pièce irrégulière (par exemple avec une encoche courbe) réserve quand même toute son emprise rectangulaire, marge vide comprise. Ce n'est pas une véritable imbrication de polygones.</p>
