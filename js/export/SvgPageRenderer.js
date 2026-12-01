@@ -7,8 +7,10 @@
 import { svgEl } from '../ui/dom.js';
 import { pieceToSvgElement, pieceBounds, pieceLabelElement } from '../geometry/SvgPath.js';
 import { engravedImageMarkup } from './EngravedImageMarkup.js';
+import { LASER_COLORS, hairlineStroke } from './LaserColors.js';
 
-const CUT_STROKE = { fill: 'none', stroke: '#000000', 'stroke-width': '0.1' };
+const CUT_STROKE = hairlineStroke(LASER_COLORS.cut);
+const IGNORED_STROKE = hairlineStroke(LASER_COLORS.ignored);
 
 function engravedImageElement(image) {
   const parsed = new DOMParser().parseFromString(engravedImageMarkup(image), 'image/svg+xml');
@@ -38,9 +40,9 @@ function buildPieceGroups(items, showLabels) {
  * @returns {SVGSVGElement}
  */
 export function renderSvgPage({ items, pageWidthMm, pageHeightMm, label, showLabels = false }) {
-  const boundary = svgEl('rect', { x: 0, y: 0, width: pageWidthMm, height: pageHeightMm, ...CUT_STROKE });
+  const boundary = svgEl('rect', { x: 0, y: 0, width: pageWidthMm, height: pageHeightMm, ...IGNORED_STROKE });
   const pieceGroups = buildPieceGroups(items, showLabels);
-  const labelEl = svgEl('text', { x: 2, y: pageHeightMm - 2, 'font-size': 3, fill: '#000000' }, [label]);
+  const labelEl = svgEl('text', { x: 2, y: pageHeightMm - 2, 'font-size': 3, fill: LASER_COLORS.ignored }, [label]);
 
   return svgEl('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
@@ -79,9 +81,9 @@ export function computeDeepnestBoundaryLayout({ pageWidthMm, pageHeightMm, spaci
 export function renderSvgPageForDeepnest({ items, pageWidthMm, pageHeightMm, spacingMm, label, showLabels = false }) {
   const { boundaryX, boundaryY, canvasWidthMm, canvasHeightMm } =
     computeDeepnestBoundaryLayout({ pageWidthMm, pageHeightMm, spacingMm });
-  const boundary = svgEl('rect', { x: boundaryX, y: boundaryY, width: pageWidthMm, height: pageHeightMm, ...CUT_STROKE });
+  const boundary = svgEl('rect', { x: boundaryX, y: boundaryY, width: pageWidthMm, height: pageHeightMm, ...IGNORED_STROKE });
   const pieceGroups = buildPieceGroups(items, showLabels);
-  const labelEl = svgEl('text', { x: 2, y: pageHeightMm - 2, 'font-size': 3, fill: '#000000' }, [label]);
+  const labelEl = svgEl('text', { x: 2, y: pageHeightMm - 2, 'font-size': 3, fill: LASER_COLORS.ignored }, [label]);
 
   return svgEl('svg', {
     xmlns: 'http://www.w3.org/2000/svg',
