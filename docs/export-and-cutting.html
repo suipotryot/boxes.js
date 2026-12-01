@@ -34,6 +34,16 @@
     <p>Each thickness group downloads as one or more SVG files, one per page, named after the project and page number. Because browsers block rapid multi-file downloads, files download roughly 300&nbsp;ms apart — expect a short pause between them for boxes with several thickness groups or pages.</p>
     <p>Turn on <strong>Label pieces</strong> (in the left panel's Options section) to engrave each piece's name into its own outline in both the on-screen preview and the exported SVG — handy for telling similar-looking pieces apart once they're cut.</p>
 
+    <h3>Colors in the SVG</h3>
+    <p>Each kind of line has its own color, so laser software that detects colors (Falcon Design Space, for instance) lets you set the power and speed once per color:</p>
+    <ul>
+      <li><strong>Black</strong> — cutting. Every piece outline.</li>
+      <li><strong>Red</strong> — line engraving. The piece names added by <strong>Label pieces</strong>, and the lines of an imported image drawn in red.</li>
+      <li><strong>Blue</strong> — fill engraving. Only comes from an imported image drawn in blue.</li>
+      <li><strong>Green</strong> — to ignore. The page border and the page caption: leave this color switched off in your laser software.</li>
+    </ul>
+    <p>Boxes.js only draws black, red and green itself. The colors of an imported image are kept exactly as they are in the image file.</p>
+
     <h3>Packing and nesting</h3>
     <p>Pieces are packed with a rectangular bin-packing algorithm (MaxRects) that fills leftover space efficiently — but it's still <strong>bounding-box packing</strong>: an irregular piece (say, one with a curved notch) still reserves its full rectangular footprint, empty margin included. It isn't true polygon nesting.</p>
     <div class="admonition">

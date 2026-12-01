@@ -4,6 +4,7 @@
 // reuse is the whole point of the unified-pipeline architecture.
 
 import { HALF_TURN_DEG } from './oo/EngravedImage.js';
+import { LASER_COLORS, hairlineStroke } from '../export/LaserColors.js';
 
 function subpath(points) {
   return 'M' + points.map((p) => `${round(p.x)},${round(p.y)}`).join('L') + 'Z';
@@ -115,8 +116,7 @@ const LABEL_FONT_SIZE_MM = 3;
 // and would put the label too low/overlapping them.
 // Unfilled (stroke only, no fill): a laser engraves a filled glyph as a
 // slow raster fill, but traces an unfilled outline as a fast vector line —
-// same hairline convention as the cut lines themselves (SvgPageRenderer's
-// CUT_STROKE).
+// same hairline convention as the cut lines, in the line-engraving color.
 //
 // Rotated 180° about its own anchor: this file never flips the model's v
 // axis when mapping to SVG y (see pieceToPathData — v and y are the same
@@ -139,9 +139,10 @@ export function pieceLabelElement(piece) {
   el.setAttribute('y', cy);
   el.setAttribute('transform', `rotate(180 ${cx} ${cy})`);
   el.setAttribute('font-size', LABEL_FONT_SIZE_MM);
-  el.setAttribute('fill', 'none');
-  el.setAttribute('stroke', '#000000');
-  el.setAttribute('stroke-width', '0.1');
+  const stroke = hairlineStroke(LASER_COLORS.engraveLine);
+  el.setAttribute('fill', stroke.fill);
+  el.setAttribute('stroke', stroke.stroke);
+  el.setAttribute('stroke-width', stroke['stroke-width']);
   el.setAttribute('text-anchor', 'start');
   el.setAttribute('dominant-baseline', 'middle');
   el.textContent = text;

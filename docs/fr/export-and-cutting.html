@@ -34,6 +34,16 @@
     <p>Chaque groupe d'épaisseur se télécharge en un ou plusieurs fichiers SVG, un par page, nommés d'après le projet et le numéro de page. Comme les navigateurs bloquent les téléchargements multiples trop rapides, les fichiers se téléchargent à environ 300&nbsp;ms d'intervalle — une petite pause est normale pour des boîtes avec plusieurs groupes d'épaisseur ou plusieurs pages.</p>
     <p>Activez <strong>Étiqueter les pièces</strong> (dans la section Options du panneau de gauche) pour graver le nom de chaque pièce sur son propre contour, dans l'aperçu à l'écran comme dans le SVG exporté — pratique pour distinguer des pièces qui se ressemblent une fois découpées.</p>
 
+    <h3>Couleurs dans le SVG</h3>
+    <p>Chaque type de tracé a sa couleur, pour qu'un logiciel de laser qui détecte les couleurs (Falcon Design Space, par exemple) vous laisse régler la puissance et la vitesse une seule fois par couleur :</p>
+    <ul>
+      <li><strong>Noir</strong> — découpe. Tous les contours de pièces.</li>
+      <li><strong>Rouge</strong> — gravure en ligne. Les noms de pièces ajoutés par <strong>Étiqueter les pièces</strong>, et les traits d'une image importée dessinés en rouge.</li>
+      <li><strong>Bleu</strong> — gravure de remplissage. Vient uniquement d'une image importée dessinée en bleu.</li>
+      <li><strong>Vert</strong> — à ignorer. Le cadre de la page et la légende de la page : laissez cette couleur désactivée dans votre logiciel de laser.</li>
+    </ul>
+    <p>Boxes.js ne dessine lui-même que du noir, du rouge et du vert. Les couleurs d'une image importée sont conservées telles quelles, comme dans le fichier de l'image.</p>
+
     <h3>Empaquetage et imbrication</h3>
     <p>Les pièces sont empaquetées avec un algorithme d'empaquetage rectangulaire (MaxRects) qui remplit efficacement l'espace restant — mais ça reste un <strong>empaquetage par boîte englobante</strong> : une pièce irrégulière (par exemple avec une encoche courbe) réserve quand même toute son emprise rectangulaire, marge vide comprise. Ce n'est pas une véritable imbrication de polygones.</p>
     <div class="admonition">

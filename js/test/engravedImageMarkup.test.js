@@ -139,4 +139,20 @@ test('engravedImageMarkup: should throw when the viewBox has more than four numb
   assert(message.includes('viewBox'), `got "${message}"`);
 });
 
+test('engravedImageMarkup: should keep the stroke and fill colors set as attributes', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 5"><path d="M0 0L5 5" stroke="#ff0000" fill="none"/><rect width="2" height="2" fill="#0000ff"/></svg>';
+  const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 10, heightMm: 5, svg });
+  const markup = engravedImageMarkup(image);
+  assert(markup.includes('stroke="#ff0000" fill="none"'), `got ${markup}`);
+  assert(markup.includes('<rect width="2" height="2" fill="#0000ff"/>'), `got ${markup}`);
+});
+
+test('engravedImageMarkup: should keep the colors set in inline styles and style elements', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 5"><style>.line { stroke: #ff0000; }</style><rect class="line" style="fill:#0000ff"/></svg>';
+  const image = new EngravedImage({ xMm: 0, yMm: 0, widthMm: 10, heightMm: 5, svg });
+  const markup = engravedImageMarkup(image);
+  assert(markup.includes('.line { stroke: #ff0000; }'), `got ${markup}`);
+  assert(markup.includes('style="fill:#0000ff"'), `got ${markup}`);
+});
+
 run();
